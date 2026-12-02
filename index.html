@@ -5,7 +5,7 @@
 <title>ระบบขออนุญาตนักเรียน · กลุ่มบริหารกิจการนักเรียนและหอพัก</title>
 <!-- ไม่ให้เครื่องมือค้นหาเก็บหน้านี้ไปแสดงในผลค้นหา -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,16 @@
   .msg { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; text-align: center; }
   .msg.ok { display: block; background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; }
   .msg.err { display: block; background: #fef2f2; color: #b91c1c; }
+
+  /* ล็อกอินด้วย Google */
+  .gbox { border: 1px solid #dbeafe; background: #f8fbff; border-radius: 10px; padding: 12px; margin-bottom: 6px; }
+  #gBtn { display: flex; justify-content: center; min-height: 44px; }
+  .gnote { font-size: 13px; color: #6b7280; text-align: center; margin-top: 6px; }
+  .gerr { font-size: 14px; color: #b91c1c; text-align: center; margin-top: 6px; }
+  .guser { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; }
+  .guser small { color: #6b7280; }
+  .or { display: flex; align-items: center; gap: 10px; color: #6b7280; font-size: 13px; margin: 14px 0 0; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid #e5e7eb; }
 
   /* แท็บ */
   .tabs { display: flex; background: #1e3a8a; }
@@ -112,6 +122,7 @@
   .loader b { display: block; font-size: 17px; color: #1e3a8a; }
   .loader small { display: block; margin-top: 6px; color: #6b7280; line-height: 1.5; }
   .loader .sec { margin-top: 10px; font-size: 13px; color: #9ca3af; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -150,6 +161,20 @@
   </div>
 
   <form id="f">
+    <!-- ล็อกอินด้วย Google: ไม่ต้องกรอกชื่อและรหัสผ่าน -->
+    <div class="gbox" id="gBox" hidden>
+      <div id="gIn">
+        <div id="gBtn"></div>
+        <div class="gnote">ใช้อีเมลโรงเรียน ไม่ต้องกรอกชื่อและรหัสผ่าน</div>
+        <div class="gerr" id="gErr" hidden></div>
+      </div>
+      <div class="guser" id="gUser" hidden>
+        <div>👤 ผู้แจ้ง: <b id="gName"></b><br><small id="gEmail"></small></div>
+        <button type="button" class="link" id="gOut" style="color:#6b7280;font-size:14px">ออกจากระบบ</button>
+      </div>
+      <div class="or" id="gOr">หรือกรอกชื่อและรหัสผ่าน (แบบเดิม)</div>
+    </div>
+
     <label class="t">1. ประเภทการขออนุญาต <span class="req">*</span></label>
     <div class="seg type" id="typeSeg">
       <label><input type="radio" name="type" value="ขออนุญาตทำกิจกรรมนอกเวลา"><span>🏃 ขออนุญาตทำกิจกรรมนอกเวลา</span></label>
@@ -157,8 +182,10 @@
       <label><input type="radio" name="type" value="ขออนุญาตนักเรียนออกนอกสถานศึกษา"><span>🚌 ขออนุญาตนักเรียนออกนอกสถานศึกษา</span></label>
     </div>
 
-    <label class="t">2. ชื่อ-สกุล ผู้แจ้ง <span class="req">*</span></label>
-    <input type="text" id="name" required placeholder="เช่น ครูสมใจ ใจดี">
+    <div id="nameBox">
+      <label class="t">2. ชื่อ-สกุล ผู้แจ้ง <span class="req">*</span></label>
+      <input type="text" id="name" required placeholder="เช่น ครูสมใจ ใจดี">
+    </div>
 
     <label class="t">3. หัวข้อเรื่อง <span class="req">*</span></label>
     <input type="text" id="topic" required placeholder="เช่น พานักเรียนซ้อมกีฬาหลังเลิกเรียน">
@@ -179,11 +206,13 @@
     <input type="file" id="file" multiple accept="image/*,application/pdf" hidden>
     <ul id="list"></ul>
 
-    <label class="t">🔑 รหัสผ่านสำหรับส่งข้อมูล <span class="req">*</span></label>
-    <input type="password" id="pw" required autocomplete="off" placeholder="รหัสที่ได้รับจากแอดมิน">
-    <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:#6b7280">
-      <input type="checkbox" id="remember" checked> จำรหัสผ่านไว้ในเครื่องนี้
-    </label>
+    <div id="pwBox">
+      <label class="t">🔑 รหัสผ่านสำหรับส่งข้อมูล <span class="req">*</span></label>
+      <input type="password" id="pw" required autocomplete="off" placeholder="รหัสที่ได้รับจากแอดมิน">
+      <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:#6b7280">
+        <input type="checkbox" id="remember" checked> จำรหัสผ่านไว้ในเครื่องนี้
+      </label>
+    </div>
 
     <button class="btn" id="btn">ส่งข้อมูล</button>
     <div class="msg" id="msg"></div>
@@ -232,8 +261,10 @@
 </div></div>
 
 <script>
-/* ===== ตั้งค่า: ลิงก์ Web app ของ Apps Script (ระบบขออนุญาต) ลงท้ายด้วย /exec ===== */
-var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pzC6JmqaO31GOQKd6zNb9tE63bf3a8_YsNMfqKtFzA/exec';
+/* ===== ตั้งค่า: ลิงก์ Web app ของ Apps Script (ระบบขออนุญาต · บัญชีโรงเรียน) ลงท้ายด้วย /exec ===== */
+var API = 'วางลิงก์ Web app ใหม่ที่นี่ (ลงท้ายด้วย /exec)';
+/* Google Client ID (ชุดเดียวกับระบบ SDQ และเยี่ยมหอพัก) */
+var CLIENT_ID = '985804536830-rd6rvih93bueocqa9vinrnarab0jm8st.apps.googleusercontent.com';
 
 /* ตัวแปลง: ให้โค้ดเดิมที่ใช้ google.script.run ทำงานบน GitHub ได้ โดยส่งคำขอไปที่ Apps Script */
 (function () {
@@ -259,12 +290,84 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
       };
     } });
   }
-  window.google = { script: { run: runner() } };
+  // ไม่เขียนทับ google.accounts (ปุ่มล็อกอิน Google)
+  window.google = window.google || {};
+  window.google.script = { run: runner() };
+})();
+</script>
+<script>
+/* ===== ล็อกอินด้วยอีเมล (Google) — ใช้ร่วมกันทุกหน้าใต้ pcshspt-st.github.io ===== */
+const GAUTH = (function () {
+  const KEY = 'pc_gid';
+  let ready = null, onSignIn = null, waiters = [];
+  function get() {
+    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && o.t && o.exp * 1000 > Date.now() + 90000 ? o : null; }
+    catch (e) { return null; }
+  }
+  function decode(t) {
+    const p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(escape(atob(p))));
+  }
+  function onCred(r) {
+    let o;
+    try { const p = decode(r.credential); o = { t: r.credential, exp: p.exp, email: p.email, name: p.name || '' }; } catch (e) { return; }
+    try { localStorage.setItem(KEY, JSON.stringify(o)); localStorage.setItem('pc_gid_on', '1'); } catch (e) {}
+    const w = waiters; waiters = [];
+    if (w.length) { w.forEach(x => x.res(o.t)); return; }   // ต่ออายุการเข้าสู่ระบบระหว่างใช้งาน
+    if (onSignIn) onSignIn(o);
+  }
+  function load() {
+    return new Promise((res, rej) => {
+      if (window.google && google.accounts && google.accounts.id) return res();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => res(); s.onerror = () => rej(new Error('โหลดปุ่ม Google ไม่สำเร็จ'));
+      document.head.appendChild(s);
+    });
+  }
+  const api = {
+    get: get,
+    setup(clientId, cb) {
+      onSignIn = cb;
+      if (!clientId) return Promise.resolve(false);
+      ready = ready || load().then(() => {
+        google.accounts.id.initialize({ client_id: clientId, callback: onCred, auto_select: true,
+          cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
+        return true;
+      });
+      return ready;
+    },
+    button(el) {
+      if (ready) ready.then(() => google.accounts.id.renderButton(el,
+        { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'th', width: 280 })).catch(() => {});
+    },
+    prompt() { if (ready) ready.then(() => { try { google.accounts.id.prompt(); } catch (e) {} }).catch(() => {}); },
+    used() { try { return !!localStorage.getItem('pc_gid_on'); } catch (e) { return false; } },
+    /** บัตรล็อกอินที่ยังไม่หมดอายุ (หมดแล้วขอใหม่ให้อัตโนมัติ) */
+    fresh() {
+      const o = get();
+      if (o) return Promise.resolve(o.t);
+      return new Promise((res, rej) => {
+        const w = { res: res };
+        waiters.push(w); api.prompt();
+        setTimeout(() => {
+          const i = waiters.indexOf(w);
+          if (i >= 0) { waiters.splice(i, 1); rej(new Error('หมดเวลาการเข้าสู่ระบบ กรุณากด "ออกจากระบบ" แล้วลงชื่อเข้าใช้ใหม่')); }
+        }, 20000);
+      });
+    },
+    signOut() {
+      try { localStorage.removeItem(KEY); localStorage.removeItem('pc_gid_on'); } catch (e) {}
+      try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    }
+  };
+  return api;
 })();
 </script>
 <script>
   var files = [];
   var $ = function (id) { return document.getElementById(id); };
+  var GUSER = null;   // ผู้ใช้ที่ล็อกอินด้วย Google: { email, name, admin }
 
   // ค่าเริ่มต้น: วันนี้ และจำชื่อผู้แจ้งไว้ในเครื่อง
   $('dateFrom').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -272,6 +375,31 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
     $('name').value = localStorage.getItem('reporterName') || '';
     $('pw').value = localStorage.getItem('submitPw') || '';
   } catch (e) {}
+
+  // ---------- ล็อกอินด้วย Google ----------
+  function setGUser(u) {
+    GUSER = u;
+    $('gIn').hidden = !!u; $('gUser').hidden = !u; $('gOr').hidden = !!u;
+    $('nameBox').hidden = $('pwBox').hidden = !!u;
+    $('name').required = $('pw').required = !u;
+    if (u) { $('gName').textContent = u.name; $('gEmail').textContent = u.email + (u.admin ? ' · แอดมิน' : ''); $('gErr').hidden = true; }
+  }
+  function gLogin() {
+    GAUTH.fresh().then(function (t) {
+      google.script.run
+        .withSuccessHandler(function (u) { setGUser(u); })
+        .withFailureHandler(function (e) { setGUser(null); $('gErr').textContent = e.message; $('gErr').hidden = false; })
+        .whoAmI(t);
+    }).catch(function (e) { $('gErr').textContent = e.message; $('gErr').hidden = false; });
+  }
+  $('gOut').onclick = function () { GAUTH.signOut(); setGUser(null); if (adminPw === 'G') setAdmin(''); };
+  if (CLIENT_ID) {
+    GAUTH.setup(CLIENT_ID, gLogin).then(function (ok) {
+      if (!ok) return;
+      $('gBox').hidden = false; GAUTH.button($('gBtn'));
+      if (GAUTH.get()) gLogin(); else if (GAUTH.used()) GAUTH.prompt();
+    }).catch(function () {});
+  }
 
   // สลับ วันเดียว / ช่วงวันที่
   document.querySelectorAll('input[name=mode]').forEach(function (r) {
@@ -340,13 +468,18 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
     if (!typeEl) { $('typeSeg').classList.add('err'); $('typeSeg').scrollIntoView({ block: 'center' }); return show('err', 'กรุณาเลือกประเภทการขออนุญาต'); }
     $('btn').disabled = true; $('btn').textContent = 'กำลังส่ง...'; $('msg').className = 'msg';
     loading('กำลังเตรียมไฟล์แนบ...', 'กรุณาอย่าปิดหรือออกจากหน้านี้');
-    try {
-      localStorage.setItem('reporterName', $('name').value.trim());
-      if ($('remember').checked) localStorage.setItem('submitPw', $('pw').value); else localStorage.removeItem('submitPw');
-    } catch (e) {}
+    if (!GUSER) {
+      try {
+        localStorage.setItem('reporterName', $('name').value.trim());
+        if ($('remember').checked) localStorage.setItem('submitPw', $('pw').value); else localStorage.removeItem('submitPw');
+      } catch (e) {}
+    }
 
-    Promise.all(files.map(read)).then(function (fileData) {
+    Promise.all([Promise.all(files.map(read)), GUSER ? GAUTH.fresh() : Promise.resolve('')]).then(function (res) {
+      var fileData = res[0], gtoken = res[1];
       loading('กำลังอัปโหลดไฟล์และส่งข้อมูล...', 'แนบ ' + fileData.length + ' ไฟล์ · อาจใช้เวลา 10–30 วินาที<br>กรุณาอย่าปิดหรือออกจากหน้านี้');
+      var data = { type: typeEl.value, topic: $('topic').value, dateFrom: from, dateTo: to, files: fileData };
+      if (gtoken) data.gtoken = gtoken; else { data.password = $('pw').value; data.name = $('name').value; }
       google.script.run
         .withSuccessHandler(function (res) {
           show('ok', '✅ ส่งเรียบร้อย (ลำดับที่ ' + res.no + ')' + (res.line === 'ส่งแล้ว' ? ' แจ้งเตือน LINE แล้ว' : '<br><small>LINE: ' + res.line + '</small>'));
@@ -355,9 +488,10 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
         })
         .withFailureHandler(function (err) {
           if (/รหัสผ่านไม่ถูกต้อง/.test(err.message)) { try { localStorage.removeItem('submitPw'); } catch (e) {} $('pw').focus(); }
+          if (/หมดเวลาการเข้าสู่ระบบ|ยังไม่มีสิทธิ์/.test(err.message)) setGUser(null);
           show('err', err.message);
         })
-        .submitForm({ password: $('pw').value, type: typeEl.value, name: $('name').value, topic: $('topic').value, dateFrom: from, dateTo: to, files: fileData });
+        .submitForm(data);
     }).catch(function (err) { show('err', err.message); });
   };
 
@@ -381,12 +515,6 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
   function tabFromLink() { if (location.hash === '#list') showTab('list'); }
   window.addEventListener('hashchange', tabFromLink);
   setTimeout(tabFromLink, 0);
-  // ลิงก์ Apps Script: ใช้ ...exec#list หรือ ...exec?view=list
-  try {
-    google.script.url.getLocation(function (l) {
-      if (l.hash === 'list' || (l.parameter && l.parameter.view === 'list')) showTab('list');
-    });
-  } catch (e) {}
   $('reload').onclick = loadRecords;
   $('q').oninput = renderRows;
   $('typeFilter').onchange = renderRows;
@@ -443,14 +571,16 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
   }
 
   // ---------- โหมดแอดมิน ----------
+  // adminPw = รหัสแอดมิน (แบบเดิม) หรือ 'G' = แอดมินที่ล็อกอินด้วย Google (ส่งบัตรล็อกอินแทนรหัส)
   var adminPw = '', current = null;
+  function adminCred() { return adminPw === 'G' ? GAUTH.fresh().then(function (t) { return 'G:' + t; }) : Promise.resolve(adminPw); }
   function openM(id) { $(id).classList.add('show'); }
   function closeM() { document.querySelectorAll('.modal').forEach(function (m) { m.classList.remove('show'); }); }
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = closeM; });
   function setBusy(id, on, text) { $(id).disabled = on; $(id).textContent = text; }
   function setAdmin(pw) {
     adminPw = pw;
-    try { if (pw) sessionStorage.setItem('adminPw', pw); else sessionStorage.removeItem('adminPw'); } catch (e) {}
+    try { if (pw && pw !== 'G') sessionStorage.setItem('adminPw', pw); else sessionStorage.removeItem('adminPw'); } catch (e) {}
     $('adminbar').classList.toggle('show', !!pw);
     $('adminBtn').classList.toggle('admin-on', !!pw);
     renderRows();
@@ -460,12 +590,13 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
   function adminFail(errId, btn, label) {
     return function (e) {
       done(); setBusy(btn, false, label); $(errId).textContent = e.message;
-      if (/รหัสแอดมินไม่ถูกต้อง/.test(e.message)) setAdmin('');
+      if (/รหัสแอดมินไม่ถูกต้อง|ไม่ใช่แอดมิน|หมดเวลาการเข้าสู่ระบบ/.test(e.message)) setAdmin('');
     };
   }
 
   $('adminBtn').onclick = function () {
     if (adminPw) return;
+    if (GUSER && GUSER.admin) return setAdmin('G');   // แอดมินที่ล็อกอินด้วย Google: ไม่ต้องใส่รหัส
     $('adminPw').value = ''; $('adminErr').textContent = ''; openM('mAdmin'); $('adminPw').focus();
   };
   $('adminPw').onkeydown = function (e) { if (e.key === 'Enter') $('adminGo').click(); };
@@ -497,17 +628,21 @@ var API = 'https://script.google.com/macros/s/AKfycbw6LzvA7ney0RklZ-lvqhFwQuD0pz
   };
   $('eSave').onclick = function () {
     setBusy('eSave', true, 'กำลังบันทึก...'); loading('กำลังบันทึกการแก้ไข...');
-    google.script.run
-      .withSuccessHandler(function () { done(); setBusy('eSave', false, 'บันทึก'); afterChange(); })
-      .withFailureHandler(adminFail('eErr', 'eSave', 'บันทึก'))
-      .updateRecord(adminPw, current.row, current.no, { type: $('eType').value, name: $('eName').value, topic: $('eTopic').value, date: $('eDate').value });
+    adminCred().then(function (cred) {
+      google.script.run
+        .withSuccessHandler(function () { done(); setBusy('eSave', false, 'บันทึก'); afterChange(); })
+        .withFailureHandler(adminFail('eErr', 'eSave', 'บันทึก'))
+        .updateRecord(cred, current.row, current.no, { type: $('eType').value, name: $('eName').value, topic: $('eTopic').value, date: $('eDate').value });
+    }).catch(adminFail('eErr', 'eSave', 'บันทึก'));
   };
   $('dGo').onclick = function () {
     setBusy('dGo', true, 'กำลังลบ...'); loading('กำลังลบรายการ...', $('dFiles').checked ? 'พร้อมย้ายไฟล์แนบไปถังขยะ' : '');
-    google.script.run
-      .withSuccessHandler(function () { done(); setBusy('dGo', false, 'ลบรายการ'); afterChange(); })
-      .withFailureHandler(adminFail('dErr', 'dGo', 'ลบรายการ'))
-      .deleteRecord(adminPw, current.row, current.no, $('dFiles').checked);
+    adminCred().then(function (cred) {
+      google.script.run
+        .withSuccessHandler(function () { done(); setBusy('dGo', false, 'ลบรายการ'); afterChange(); })
+        .withFailureHandler(adminFail('dErr', 'dGo', 'ลบรายการ'))
+        .deleteRecord(cred, current.row, current.no, $('dFiles').checked);
+    }).catch(adminFail('dErr', 'dGo', 'ลบรายการ'));
   };
   try { adminPw = sessionStorage.getItem('adminPw') || ''; if (adminPw) { $('adminbar').classList.add('show'); $('adminBtn').classList.add('admin-on'); } } catch (e) {}
 

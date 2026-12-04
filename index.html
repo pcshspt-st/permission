@@ -8,6 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Sarabun', sans-serif; background: #f2f4f7; color: #1f2937; font-size: 16px; }
@@ -123,6 +124,37 @@
   .loader small { display: block; margin-top: 6px; color: #6b7280; line-height: 1.5; }
   .loader .sec { margin-top: 10px; font-size: 13px; color: #9ca3af; }
   [hidden] { display: none !important; }
+  /* ===== ธีม DD-CARE: ป๊อปแคนดี้ สีฟ้า (เฉพาะหน้าจอ) ===== */
+  @media screen {
+    body { font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif; background: #FFF5E6; color: #1A1033; }
+    .card { border: 3px solid #1A1033; border-radius: 24px; box-shadow: 6px 6px 0 #1A1033; }
+    .head { background: #6ED3FF; border-bottom: 3px solid #1A1033; color: #1A1033; }
+    .head h1 { font-family: Mitr, 'IBM Plex Sans Thai', sans-serif; font-weight: 600; line-height: 1.3; }
+    .head h1::before { content: 'DD-CARE'; display: block; width: max-content; margin-bottom: 6px; font-size: 12px; font-weight: 600; padding: 1px 10px; border-radius: 9px; background: #FFD23F; border: 2px solid #1A1033; }
+    .head .school, .head p { opacity: 1; }
+    .tabs { background: #fff; border-bottom: 3px solid #1A1033; }
+    .tabs button { color: #4F4560; border-bottom: 0; }
+    .tabs button.on { color: #fff; background: #1A1033; }
+    input[type=text], input[type=date], input[type=password], .bar input, .bar button { border: 2px solid #1A1033; border-radius: 12px; }
+    input:focus, select:focus { outline: 3px solid #6ED3FF; border-color: #1A1033; }
+    .seg label { border: 2px solid #1A1033; border-radius: 12px; }
+    .seg input:checked + span { color: #1A1033; font-weight: 700; }
+    .seg label:has(input:checked) { border-color: #1A1033; background: #6ED3FF; box-shadow: 3px 3px 0 #1A1033; }
+    .drop { border: 3px dashed #1A1033; border-radius: 14px; background: #fff; }
+    .drop b { color: #1A1033; }
+    .btn { background: #6ED3FF; color: #1A1033; border: 3px solid #1A1033; border-radius: 14px; box-shadow: 4px 4px 0 #1A1033; font-weight: 700; }
+    .btn:disabled { background: #EEE7DC; color: #5C5368; box-shadow: none; }
+    .gbox { border: 2px solid #1A1033; background: #E3F6FF; border-radius: 14px; }
+    .msg.ok { background: #E3F6FF; color: #1A1033; border: 2px solid #1A1033; }
+    .tbl-wrap { border: 2px solid #1A1033; border-radius: 14px; }
+    th { background: #FFF5E6; }
+    td a { background: #E3F6FF; color: #1A1033; }
+    .modal .box, .loader .box { border: 3px solid #1A1033; box-shadow: 8px 8px 0 #1A1033; }
+    .modal .row button { border: 2px solid #1A1033; border-radius: 12px; }
+    .modal .row .ok { background: #6ED3FF; color: #1A1033; border-color: #1A1033; }
+    .spin { border-color: #E3F6FF; border-top-color: #1A1033; }
+    .loader b { color: #1A1033; }
+  }
 </style>
 </head>
 <body>

@@ -124,36 +124,36 @@
   .loader small { display: block; margin-top: 6px; color: #6b7280; line-height: 1.5; }
   .loader .sec { margin-top: 10px; font-size: 13px; color: #9ca3af; }
   [hidden] { display: none !important; }
-  /* ===== ธีม DD-CARE: ป๊อปแคนดี้ สีฟ้า (เฉพาะหน้าจอ) ===== */
-  @media screen {
-    body { font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif; background: #FFF5E6; color: #1A1033; }
-    .card { border: 3px solid #1A1033; border-radius: 24px; box-shadow: 6px 6px 0 #1A1033; }
-    .head { background: #6ED3FF; border-bottom: 3px solid #1A1033; color: #1A1033; }
-    .head h1 { font-family: Mitr, 'IBM Plex Sans Thai', sans-serif; font-weight: 600; line-height: 1.3; }
-    .head h1::before { content: 'DD-CARE'; display: block; width: max-content; margin-bottom: 6px; font-size: 12px; font-weight: 600; padding: 1px 10px; border-radius: 9px; background: #FFD23F; border: 2px solid #1A1033; }
-    .head .school, .head p { opacity: 1; }
-    .tabs { background: #fff; border-bottom: 3px solid #1A1033; }
-    .tabs button { color: #4F4560; border-bottom: 0; }
-    .tabs button.on { color: #fff; background: #1A1033; }
-    input[type=text], input[type=date], input[type=password], .bar input, .bar button { border: 2px solid #1A1033; border-radius: 12px; }
-    input:focus, select:focus { outline: 3px solid #6ED3FF; border-color: #1A1033; }
-    .seg label { border: 2px solid #1A1033; border-radius: 12px; }
-    .seg input:checked + span { color: #1A1033; font-weight: 700; }
-    .seg label:has(input:checked) { border-color: #1A1033; background: #6ED3FF; box-shadow: 3px 3px 0 #1A1033; }
-    .drop { border: 3px dashed #1A1033; border-radius: 14px; background: #fff; }
-    .drop b { color: #1A1033; }
-    .btn { background: #6ED3FF; color: #1A1033; border: 3px solid #1A1033; border-radius: 14px; box-shadow: 4px 4px 0 #1A1033; font-weight: 700; }
-    .btn:disabled { background: #EEE7DC; color: #5C5368; box-shadow: none; }
-    .gbox { border: 2px solid #1A1033; background: #E3F6FF; border-radius: 14px; }
-    .msg.ok { background: #E3F6FF; color: #1A1033; border: 2px solid #1A1033; }
-    .tbl-wrap { border: 2px solid #1A1033; border-radius: 14px; }
-    th { background: #FFF5E6; }
-    td a { background: #E3F6FF; color: #1A1033; }
-    .modal .box, .loader .box { border: 3px solid #1A1033; box-shadow: 8px 8px 0 #1A1033; }
-    .modal .row button { border: 2px solid #1A1033; border-radius: 12px; }
-    .modal .row .ok { background: #6ED3FF; color: #1A1033; border-color: #1A1033; }
-    .spin { border-color: #E3F6FF; border-top-color: #1A1033; }
-    .loader b { color: #1A1033; }
+  /* ===== ธีม DD-CARE: สายรุ้งสดใส · ขออนุญาต (เฉพาะหน้าจอ ตอนพิมพ์ใช้หน้าตาเดิม) ===== */
+  @media screen{
+    body{font-family:'IBM Plex Sans Thai','Sarabun',sans-serif;background:#F4FBFF;color:#0B2A4A}
+    .card{border:0;border-radius:26px;box-shadow:0 8px 24px rgba(11,42,74,.10);overflow:hidden}
+    .head{background:radial-gradient(circle at 100% 0,#FFD84D 0 58px,transparent 59px),radial-gradient(circle at 100% 100%,#7EE2C4 0 40px,transparent 41px),radial-gradient(circle at calc(100% - 92px) 26px,#FF8FB8 0 12px,transparent 13px),#6ED3FF;border-bottom:0;color:#0B2A4A}
+    .head h1{font-family:Mitr,'IBM Plex Sans Thai',sans-serif;font-weight:600;line-height:1.3}
+    .head h1::before{content:'DD-CARE';display:block;width:max-content;font-size:12px;font-weight:600;padding:2px 12px;border-radius:999px;background:#FFD84D;color:#0B2A4A;margin-bottom:6px}
+    .head .school,.head p{opacity:1}
+    .tabs{background:#fff;border-bottom:1px solid #DCEBF5}
+    .tabs button{color:#4A5878;border-bottom:0}
+    .tabs button.on{color:#fff;background:#0B4F8A}
+    input[type=text],input[type=date],input[type=password],.bar input,.bar button{border:2px solid #DCEBF5;border-radius:14px}
+    input:focus,select:focus{outline:3px solid #6ED3FF;border-color:#6ED3FF}
+    .seg label{border:2px solid #DCEBF5;border-radius:14px}
+    .seg input:checked + span{color:#0B2A4A;font-weight:700}
+    .seg label:has(input:checked){border-color:#6ED3FF;background:#6ED3FF;box-shadow:0 2px 8px rgba(11,42,74,.12)}
+    .drop{border:3px dashed #6ED3FF;border-radius:16px;background:#fff}
+    .drop b{color:#0B4F8A}
+    .btn{background:#6ED3FF;color:#0B2A4A;border:0;border-radius:16px;box-shadow:0 4px 12px rgba(11,42,74,.15);font-weight:700}
+    .btn:disabled{background:#E3EAF0;color:#6B7890;box-shadow:none}
+    .gbox{border:0;background:#EAF6FD;border-radius:16px}
+    .msg.ok{background:#EAF6FD;color:#0B2A4A;border:0}
+    .tbl-wrap{border:1px solid #DCEBF5;border-radius:16px}
+    th{background:#EAF6FD}
+    td a{background:#EAF6FD;color:#0B2A4A}
+    .modal .box,.loader .box{border:0;border-radius:22px;box-shadow:0 20px 50px rgba(11,42,74,.25)}
+    .modal .row button{border:2px solid #DCEBF5;border-radius:14px}
+    .modal .row .ok{background:#6ED3FF;color:#0B2A4A;border-color:#6ED3FF}
+    .spin{border-color:#EAF6FD;border-top-color:#0B2A4A}
+    .loader b{color:#0B2A4A}
   }
 </style>
 </head>
